@@ -1,0 +1,73 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.fc.plugin.fc-commit-validator</id>
+
+    <!-- Public plugin name should be written in Title Case.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+    <name>Fc-Commit-Validator</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor>FuChuang</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+         Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
+         Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+    <description><![CDATA[
+    <div>
+        <ul>
+            <li>A plugin that helps you standardize submissions.</li>
+            <li>This plug-in used to help FuChuang employees submit git commit messages in a standardized way.</li>
+        </ul>
+    </div>
+
+    <div>
+        <ul>
+            <li>一个可帮助您标准化提交内容的插件</li>
+            <li>该插件用于帮助孚创员工标准化提交git commit message</li>
+        </ul>
+    </div>
+  ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.vcs</depends>
+
+    <!-- Extension points defined by the plugin.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+    <extensions defaultExtensionNs="com.intellij">
+
+        <!-- 注册提交处理器 -->
+        <checkinHandlerFactory
+                implementation="com.fc.plugin.commit.core.FcCheckinHandlerFactory"
+                order="first"/>
+
+        <!-- 注册配置页面 -->
+        <applicationConfigurable
+                parentId="version-control"
+                instance="com.fc.plugin.commit.ui.SettingsPanel"
+                id="FcCommitValidator.Settings"
+                displayName="Fc Commit Validator"/>
+        <!-- 注册配置提供者 -->
+        <applicationService serviceImplementation="com.fc.plugin.commit.setting.SettingsState"/>
+
+    </extensions>
+
+    <actions>
+
+        <!-- 生成提交消息的主动作 -->
+        <action id="GenerateCommitMessage"
+                class="com.fc.plugin.commit.action.GenerateCommitMessageAction"
+                text="Fc Generate Commit Message"
+                description="Generate a formatted commit message"
+                icon="AllIcons.Actions.QuickfixOffBulb">
+            <!-- 添加到提交消息对话框的工具栏 -->
+            <add-to-group group-id="Vcs.MessageActionGroup" anchor="first"/>
+            <!-- 也可以添加到主菜单 -->
+            <add-to-group group-id="ToolsMenu" anchor="last" />
+        </action>
+
+    </actions>
+
+</idea-plugin>
