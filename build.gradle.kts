@@ -5,7 +5,7 @@ plugins {
 }
 
 group = "com.fc.plugin"
-version = "2.0.0"
+version = "1.0.0"
 
 repositories {
     mavenLocal()
@@ -20,7 +20,7 @@ dependencies {
 // Configure Gradle IntelliJ Plugin
 // Read more: https://plugins.jetbrains.com/docs/intellij/tools-gradle-intellij-plugin.html
 intellij {
-    version.set("2023.1")
+    version.set("2021.1")
     type.set("IC") // Target IDE Platform
 
     plugins.set(listOf())
@@ -29,25 +29,25 @@ intellij {
 tasks {
     // Set the JVM compatibility versions
     withType<JavaCompile> {
-        sourceCompatibility = "17"
-        targetCompatibility = "17"
+        sourceCompatibility = "11"
+        targetCompatibility = "11"
         options.encoding = "UTF-8"
     }
     withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
-        kotlinOptions.jvmTarget = "17"
+        kotlinOptions.jvmTarget = "11"
     }
 
     patchPluginXml {
-        sinceBuild.set("231")
-        untilBuild.set("253.*")
+        sinceBuild.set("211")
+        untilBuild.set("223.*")
     }
 
     runPluginVerifier {
         ideVersions.set(listOf(
-            "IC-2023.1",
-            "IC-2023.3.8",
-            "IC-2024.1",
-            "IC-2024.3.7"
+            "IC-2021.1",
+            "IC-2021.3.3",
+            "IC-2022.1",
+            "IC-2022.3.3"
         ))
     }
 
