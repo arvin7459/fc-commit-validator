@@ -1,15 +1,13 @@
 # Fc Commit Validator
 
-**因为idea的各版本有些差异，故使用不同的分支开发对应版本的插件**
 
-| 分支             | 适用的idea版本           | 插件版本范式 | 构建产物样例                        |
-|----------------|---------------------|--------|-------------------------------|
-| idea-2021-2022 | `2021.1`至`2022.3.3` | 1.x.x  | fc-commit-validator-1.0.0.zip |
-| idea-2023-2025 | `2023.1`至`2025.3.1` | 2.x.x  | fc-commit-validator-2.0.0.zip |
+| Branch         | idea version                | plugin version |                     
+|----------------|-----------------------------|----------------|
+| idea-2021-2022 | from `2021.1` to `2022.3.3` | 1.x.x          |
+| idea-2023-2025 | from `2023.1` to `2025.3.2` | 2.x.x          |
 
+**related webSite**
 
-**相关网址如下**
+[jetbrains plugin upload url](https://plugins.jetbrains.com/plugin/add#intellij)
 
-[插件上传地址](https://plugins.jetbrains.com/plugin/add#intellij)
-
-[IntelliJ IDEA版本记录](https://www.jetbrains.com.cn/idea/download/other.html)
+[IntelliJ IDEA download url](https://www.jetbrains.com.cn/idea/download/other.html)
